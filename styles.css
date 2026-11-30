@@ -186,7 +186,7 @@ p { margin: 0 0 16px; }
 
 .fact-label {
   display: inline-block;
-  min-width: 80px;
+  min-width: 104px;
   font-weight: 600;
   color: var(--navy);
 }
@@ -324,6 +324,36 @@ h4.sub {
 
 figcaption { margin-top: 8px; font-size: 15px; color: var(--muted); }
 
+/* Ba dự án: mục lục, nhãn loại dự án, phân tách từng khối */
+.project-index { list-style: none; margin: 0 0 12px; padding: 0; }
+.project-index li { padding: 10px 0; border-top: 1px solid var(--line); }
+.project-index li:last-child { border-bottom: 1px solid var(--line); }
+.project-index a { font-weight: 600; text-decoration: none; color: var(--text); }
+.pi-no { display: inline-block; min-width: 30px; color: var(--navy); font-weight: 700; }
+.type-tag {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 8px;
+  border: 1px solid var(--navy);
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--navy);
+  white-space: nowrap;
+}
+.type-real { background: var(--navy); color: #ffffff; }
+.project { scroll-margin-top: 12px; }
+.project + .project { margin-top: 36px; padding-top: 28px; border-top: 3px solid var(--navy); }
+.steps { list-style: none; margin: 0 0 16px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.steps li {
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--soft);
+  font-size: 15px;
+}
+.kpis-3 { grid-template-columns: repeat(3, 1fr); }
+
 /* ---------- PHẦN 5: PHỤ LỤC ---------- */
 details {
   margin-bottom: 10px;
@@ -403,6 +433,7 @@ code {
   .name { font-size: 36px; }
   .section { padding-top: 36px; }
   .kpis { grid-template-columns: repeat(5, 1fr); }
+  .kpis-3 { grid-template-columns: repeat(3, 1fr); }
   .kpis dd { font-size: 18px; }
   .dash-grid { grid-template-columns: 1fr 1fr; }
 }
@@ -411,33 +442,35 @@ code {
 .cv-nav { padding-top: 20px; font-size: 15px; }
 .cv-nav a { color: var(--navy); font-weight: 600; text-decoration: none; }
 .cv .hero { padding-top: 24px; }
-.cv .tagline { margin-bottom: 12px; }
-.cv-skills li { margin-bottom: 8px; }
-.print-only { display: none; }
+.cv .tagline { margin-bottom: 12px; color: var(--navy); font-weight: 600; }
+.cv-contact li { display: inline; }
+.cv-contact li + li::before { content: " · "; color: var(--muted); }
+.cv-contact li:last-child { display: block; }
+.cv-contact li:last-child::before { content: none; }
+.cv-row { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 12px; }
+.cv-date { font-size: 15px; font-weight: 400; color: var(--muted); }
+.cv .plain li { margin-bottom: 6px; }
 
-/* In CV ra PDF khổ A4 (dùng để tạo files/cv.pdf) */
+/* In CV ra PDF A4 – cùng font, cỡ chữ và lề với file Word (Arial 10,5pt, lề 0,75 inch) */
 @media print {
-  @page { size: A4; margin: 12mm 15mm; }
-  body { font-size: 10pt; line-height: 1.4; }
+  @page { size: A4; margin: 17.6mm 19mm 15.9mm; }
+  body { font-family: Arial, sans-serif; font-size: 10.5pt; line-height: 1.32; }
   .no-print { display: none !important; }
-  .print-only { display: list-item; }
   .page { max-width: none; padding: 0; }
-  .cv .hero { padding: 0 0 10pt; }
-  .name { font-size: 22pt; margin-bottom: 2pt; }
-  .eyebrow { font-size: 8.5pt; margin-bottom: 4pt; }
-  .tagline { font-size: 12pt; margin-bottom: 6pt; }
-  .contact { font-size: 10pt; margin: 0; }
-  .contact .label { min-width: 70px; }
-  .section { padding: 7pt 0 1pt; }
-  h2 { font-size: 12.5pt; margin-bottom: 4pt; }
-  h3 { font-size: 11pt; margin: 0; }
-  .meta { font-size: 9.5pt; margin-bottom: 3pt; }
-  .block { margin-bottom: 6pt; break-inside: avoid; }
-  .plain { margin-bottom: 6pt; padding-left: 14pt; }
-  .plain li, .cv-skills li { margin-bottom: 1pt; }
-  p { margin-bottom: 4pt; }
-  .small { font-size: 9.5pt; }
-  a { text-decoration: none; color: var(--text); }
-  h2 { break-after: avoid; }
+  .cv .hero { padding: 0 0 2pt; border: 0; }
+  .eyebrow { display: none; }
+  .name { font-size: 20pt; margin: 0 0 2pt; color: var(--navy); text-transform: uppercase; }
+  .cv .tagline { font-size: 11.5pt; margin: 0 0 2pt; }
+  .contact { font-size: 10.5pt; margin: 0; color: var(--muted); }
+  .section { padding: 9pt 0 0; border: 0; }
+  h2 { font-size: 11.5pt; margin: 0 0 3pt; padding-bottom: 1pt; border-bottom: 0.75pt solid var(--navy); text-transform: uppercase; break-after: avoid; }
+  h3 { font-size: 10.5pt; margin: 5pt 0 0; break-after: avoid; }
+  .cv-date { font-size: 10.5pt; }
+  .meta { font-size: 10.5pt; font-style: italic; margin: 0 0 2pt; break-after: avoid; }
+  .block { margin: 0; }
+  .plain { margin: 0; padding-left: 14pt; }
   .block .plain { font-size: inherit; }
+  .cv .plain li { margin-bottom: 2pt; }
+  p { margin: 0 0 2pt; text-align: justify; }
+  a { text-decoration: none; color: var(--text); }
 }
